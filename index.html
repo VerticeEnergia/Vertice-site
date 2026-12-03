@@ -527,6 +527,7 @@ button{font:inherit}
 #biogas .biogas-leite button{justify-self:start;min-height:44px}
 #biogas .biogas-leite button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 @media(max-width:720px){#biogas .biogas-leite-inner{grid-template-columns:1fr}}
+#biogas-viabilidade,#biogas-perfil,#biogas-contato{scroll-margin-top:calc(76px + 1rem)}
 </style>
 <style>
 :focus-visible{outline:3px solid #1d6c48;outline-offset:4px}
@@ -710,7 +711,7 @@ button{font:inherit}
     </div>
   </section>
 
-  <section class="offer-section">
+  <section class="offer-section" id="biogas-viabilidade">
     <div class="shell">
       <div class="eyebrow" style="color:#617169">O que você pode contratar</div>
       <h2>Serviços de Biogás e Biodigestores</h2>
@@ -725,7 +726,7 @@ button{font:inherit}
     </div>
   </section>
 
-  <section class="fit-section">
+  <section class="fit-section" id="biogas-perfil">
     <div class="shell fit-grid">
       <h2>Esse serviço costuma fazer sentido para quem...</h2>
       <div class="fit-list">
@@ -737,7 +738,7 @@ button{font:inherit}
     </div>
   </section>
 
-  <section class="sales-cta">
+  <section class="sales-cta" id="biogas-contato">
     <div class="shell sales-cta-grid">
       <div>
         <h2>Tem resíduo orgânico? Descubra se ele pode pagar parte da sua energia.</h2>
@@ -987,14 +988,16 @@ function waBiogasLeite(){
   }catch(_){}
   wa('Olá! Vi a oferta de Biogás para leite e quero avaliar minha fazenda.\n\nMunicípio/UF: \nVacas em lactação: \nComo recolhemos os dejetos: ');
 }
-function go(id){
+function go(id, anchorId, urlHash = id){
   if(!order.includes(id)) return;
   document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
   const p=document.getElementById(id); if(p) p.classList.add('active');
   document.querySelectorAll('.mainnav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
-  history.replaceState(null,'','#'+id);
+  history.replaceState(null,'','#'+urlHash);
   toggleMenu(false);
-  window.scrollTo({top:0,behavior:'smooth'});
+  const anchor = anchorId ? document.getElementById(anchorId) : null;
+  if(anchor) anchor.scrollIntoView({block:'start'});
+  else window.scrollTo({top:0,behavior:'smooth'});
 }
 function toggleMenu(force){
   const nav=document.querySelector('.mainnav');
@@ -1005,11 +1008,19 @@ function toggleMenu(force){
   button.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
 }
 document.addEventListener('keydown',event=>{if(event.key==='Escape') toggleMenu(false);});
-window.addEventListener('hashchange',()=>{if(order.includes(location.hash.slice(1))) go(location.hash.slice(1));});
-window.addEventListener('load',()=>{
-  const h=location.hash.replace('#','');
-  if(order.includes(h)) go(h);
-});
+const legacyBiogasLinks = new Map([
+  ['evte','biogas-viabilidade'],
+  ['setores','biogas-perfil'],
+  ['contato','biogas-contato']
+]);
+function openVerticeHash(){
+  const h = location.hash.slice(1);
+  const anchorId = legacyBiogasLinks.get(h);
+  if(anchorId) go('biogas', anchorId, h);
+  else if(order.includes(h)) go(h);
+}
+window.addEventListener('hashchange',openVerticeHash);
+window.addEventListener('load',openVerticeHash);
 </script>
 </body>
 </html>
