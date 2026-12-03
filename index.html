@@ -518,6 +518,15 @@ button{font:inherit}
  .bio-proof{grid-template-columns:1fr}.bio-proof div{border-right:0;border-bottom:1px solid rgba(255,255,255,.16)}
 }
 
+/* Oferta leiteira na aba Biogás */
+#biogas .biogas-leite{background:var(--paper);border-bottom:1px solid var(--line);padding:clamp(28px,5vw,60px) 0}
+#biogas .biogas-leite-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,4vw,56px)}
+#biogas .biogas-leite .eyebrow{margin-bottom:10px;color:var(--green);opacity:1}
+#biogas .biogas-leite h2{max-width:34ch;margin:0;font-family:Manrope,system-ui,sans-serif;font-size:clamp(1.45rem,2.7vw,2.35rem);line-height:1.13;letter-spacing:-.025em}
+#biogas .biogas-leite p{max-width:63ch;margin:12px 0 0;font-size:1rem;line-height:1.55;color:var(--ink)}
+#biogas .biogas-leite button{justify-self:start;min-height:44px}
+#biogas .biogas-leite button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+@media(max-width:720px){#biogas .biogas-leite-inner{grid-template-columns:1fr}}
 </style>
 <style>
 :focus-visible{outline:3px solid #1d6c48;outline-offset:4px}
@@ -645,6 +654,18 @@ button{font:inherit}
           <div><b>Operação</b><span>projeto pensado para a realidade do cliente</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Oferta voltada a fazendas leiteiras; não altera a navegação. -->
+  <section aria-labelledby="biogas-leite-titulo" class="biogas-leite">
+    <div class="shell biogas-leite-inner">
+      <div>
+        <div class="eyebrow">Biogás para fazendas leiteiras</div>
+        <h2 id="biogas-leite-titulo">Sua fazenda leiteira já recolhe esterco? Avalie se vale investir em um biodigestor.</h2>
+        <p>O estudo estima quanto biogás a fazenda pode produzir, onde usar essa energia e o que pesa no investimento.</p>
+      </div>
+      <button type="button" class="pill dark" onclick="waBiogasLeite()">Avaliar minha fazenda</button>
     </div>
   </section>
 
@@ -959,6 +980,12 @@ const order=['home','biogas','residuos','carbono'];
 
 function wa(message){
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+}
+function waBiogasLeite(){
+  try{
+    if(typeof gtag==='function') gtag('event','whatsapp_click',{cta_id:'biogas_leite'});
+  }catch(_){}
+  wa('Olá! Vi a oferta de Biogás para leite e quero avaliar minha fazenda.\n\nMunicípio/UF: \nVacas em lactação: \nComo recolhemos os dejetos: ');
 }
 function go(id){
   if(!order.includes(id)) return;
