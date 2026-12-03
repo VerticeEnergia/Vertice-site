@@ -528,6 +528,10 @@ button{font:inherit}
 #biogas .biogas-leite button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
 @media(max-width:720px){#biogas .biogas-leite-inner{grid-template-columns:1fr}}
 #biogas-viabilidade,#biogas-perfil,#biogas-contato{scroll-margin-top:calc(76px + 1rem)}
+#biogas .bio-service-links{margin-top:28px}
+#biogas .bio-service-links p{margin:0 0 8px;font-weight:700;color:var(--ink)}
+#biogas .bio-service-links ul{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:8px;list-style:none;margin:0;padding:0}
+#biogas .bio-service-links a{display:inline-block;padding:8px 0;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 </style>
 <style>
 :focus-visible{outline:3px solid #1d6c48;outline-offset:4px}
@@ -723,6 +727,15 @@ button{font:inherit}
         <div class="offer-row"><h3>Avaliação de fornecedores</h3><p>Comparação técnica de tecnologias e propostas comerciais.</p><button onclick="wa('Olá, recebi propostas de fornecedores de biodigestor e quero uma avaliação técnica independente.')">Avaliar propostas</button></div>
         <div class="offer-row"><h3>Acompanhamento de implantação</h3><p>Suporte técnico durante execução, partida e primeiros ajustes.</p><button onclick="wa('Olá, quero apoio técnico para acompanhar a implantação e partida de um biodigestor.')">Falar com a Vértice</button></div>
       </div>
+      <nav class="bio-service-links" aria-label="Páginas de serviços de biogás">
+        <p>Veja os detalhes de cada etapa:</p>
+        <ul>
+          <li><a href="/consultoria-biogas">Consultoria em biogás</a></li>
+          <li><a href="/estudo-viabilidade-biogas">Estudo de viabilidade</a></li>
+          <li><a href="/projeto-biodigestor">Projeto de biodigestor</a></li>
+          <li><a href="/implantacao-biogas">Implantação e partida</a></li>
+        </ul>
+      </nav>
     </div>
   </section>
 
