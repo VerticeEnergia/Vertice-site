@@ -9,6 +9,8 @@ As fotografias usadas no site mostram instalações reais de biogás e não fora
 - `Biogas plant at Great Thorns Farm near Swaffham - geograph.org.uk - 5621243.jpg` — Colin Park, via Wikimedia Commons. Licença [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). A imagem foi recortada pelo CSS conforme o tamanho da tela.
 - `Building an anaerobic digestion plant - geograph.org.uk - 3826649.jpg` — Fernweh, via Wikimedia Commons. Licença [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). A imagem foi recortada pelo CSS conforme o tamanho da tela.
 
+- `assets/fotos/` — cinco fotografias fornecidas à Vértice, de caráter ilustrativo, publicadas em formato WebP.
+
 Fontes:
 
 - https://commons.wikimedia.org/wiki/File:Planta_de_Biog%C3%A1s_San_Pedro_Verde.jpg
