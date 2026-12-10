@@ -993,14 +993,14 @@ button{font:inherit}
 const phone='5519971315434';
 const order=['home','biogas','residuos','carbono'];
 
-function wa(message){
+function wa(message, ctaId='whatsapp_site'){
+  try{
+    if(typeof gtag==='function') gtag('event','whatsapp_click',{cta_id:ctaId});
+  }catch(_){}
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 }
 function waBiogasLeite(){
-  try{
-    if(typeof gtag==='function') gtag('event','whatsapp_click',{cta_id:'biogas_leite'});
-  }catch(_){}
-  wa('Olá! Vi a oferta de Biogás para leite e quero avaliar minha fazenda.\n\nMunicípio/UF: \nVacas em lactação: \nComo recolhemos os dejetos: ');
+  wa('Olá! Vi a oferta de Biogás para leite e quero avaliar minha fazenda.\n\nMunicípio/UF: \nVacas em lactação: \nComo recolhemos os dejetos: ','biogas_leite');
 }
 function go(id, anchorId, urlHash = id){
   if(!order.includes(id)) return;
