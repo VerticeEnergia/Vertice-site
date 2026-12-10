@@ -664,7 +664,7 @@ button{font:inherit}
   </section>
 
   <!-- Oferta voltada a fazendas leiteiras; não altera a navegação. -->
-  <section aria-labelledby="biogas-leite-titulo" class="biogas-leite">
+  <section aria-labelledby="biogas-leite-titulo" id="biogas-leite" class="biogas-leite">
     <div class="shell biogas-leite-inner">
       <div>
         <div class="eyebrow">Biogás para fazendas leiteiras</div>
@@ -1000,7 +1000,7 @@ function wa(message, ctaId='whatsapp_site'){
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
 }
 function waBiogasLeite(){
-  wa('Olá! Vi a oferta de Biogás para leite e quero avaliar minha fazenda.\n\nMunicípio/UF: \nVacas em lactação: \nComo recolhemos os dejetos: ','biogas_leite');
+  wa('Olá! Vi a oferta de Biogás para leite e quero avaliar minha fazenda.\n\nMunicípio/UF: \nComo recolhemos o esterco hoje: ','biogas_leite');
 }
 function go(id, anchorId, urlHash = id){
   if(!order.includes(id)) return;
@@ -1024,6 +1024,7 @@ function toggleMenu(force){
 document.addEventListener('keydown',event=>{if(event.key==='Escape') toggleMenu(false);});
 const legacyBiogasLinks = new Map([
   ['evte','biogas-viabilidade'],
+  ['biogas-leite','biogas-leite'],
   ['setores','biogas-perfil'],
   ['contato','biogas-contato']
 ]);
